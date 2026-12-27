@@ -1,0 +1,103 @@
+{
+  "title": "Brian pilot 1 — Synthetic maintenance inventory CSV checker",
+  "sourceCommit": "7edde9b6f7cda8772534423a453b7f4e02ca080b",
+  "scope": "Standalone read-only Node CLI; no MMP or other project changes, no network, dependencies, models, secrets, real inventory, approval or publication. Candidate staging only after owner/gate approval; GitHub primary only. One implementation file, one visible test file, one independent holdout harness, documentation and one reproducible CI result; no executable process until root separately approves exact revision.",
+  "contract": {
+    "invocation": "node <candidate>/inventory-check.cjs --as-of YYYY-MM-DD < inventory.csv. Explicit ISO Gregorian date; no system clock. stdin only, stdout JSON only; no writes, shell invocation, network or path arguments. Fixed CLI errors on stderr and exit 2.",
+    "header": "asset_id,name,site,status,warranty_end,support_end (exact order and case; optional leading UTF-8 BOM)",
+    "csv": "UTF-8 strictly decoded, LF or CRLF, optional final newline, commas inside quotes and doubled quotes accepted, Arabic and other Unicode allowed for text fields. No embedded newline in a field, no unmatched quotes, quote in unquoted field, characters after closing quote before separator, NUL, lone CR, invalid UTF-8 or blank physical record. These are file syntax failures (exit 2, no report). Max 1 MiB UTF-8 bytes and 5,000 data records; header-only valid.",
+    "row": "Row number is 1-based data record (header excluded). Exact six fields; wrong field count yields FIELD_COUNT only for that record. Asset ID must match /^[A-Z0-9-]{1,32}$/; name & site are nonempty after trim with max 100 Unicode code points, no NUL or nonprinting control chars; status exact IN_SERVICE, OUT_OF_SERVICE, RETIRED. Blank warranty/support dates accepted; otherwise exactly YYYY-MM-DD, valid Gregorian date year 0001..9999. No silently corrected values. Valid asset IDs duplicated among all six-field rows cause all such rows to be marked DUPLICATE_ID regardless of other row errors. Row rejects excluded from aggregates.",
+    "output": "JSON keys asOf,totalRows,validRows,invalidRows,statusCounts,warranty,support,issues. statusCounts keys IN_SERVICE,OUT_OF_SERVICE,RETIRED; warranty/support keys expired,due30,current,unknown (all numeric counts; fixed output schema, zeros included). Date < asOf expired, [asOf, asOf+30] inclusive due30, beyond current, blank unknown. issues list sorted row asc and code lexicographic, each {row,code} only; codes FIELD_COUNT, INVALID_ID, INVALID_NAME, INVALID_SITE, INVALID_STATUS, INVALID_WARRANTY_DATE, INVALID_SUPPORT_DATE, DUPLICATE_ID. Multiple distinct codes per row. Exit 0 completed report no issues; exit 1 completed report with row issues; exit 2 file/argument/resource error, stdout empty, stderr fixed one-line code only (ARGUMENT_ERROR, HEADER_ERROR, CSV_ERROR, LIMIT_ERROR, INPUT_ERROR). Never echo raw rejected field, filename, task or environment.",
+    "benchmarkFixture": "Exactly 50 data records plus header, 8 invalid data records, 8 total issue codes. Duplicate group counts as two affected rows, not one. Freeze same independently specified blind fixture and oracle for baseline/team comparison; do not expose it to either developer until both candidate revisions are fixed. Keep mini examples for development visible and separate.",
+    "clarifications": [
+      "Exactly two arguments --as-of and date; asOf valid Gregorian 0001..9999; use proleptic calendar day ordinal for difference, including near year9999; never overflow/normalize invalid dates.",
+      "Name/site: reject Unicode category Cc (including NUL; NUL itself is fatal CSV error); retain Cf including ZWJ/ZWNJ, nonempty after trim, limit raw text 100 Unicode code points. Dates blank only exact empty string, whitespace-only invalid. Header compare parsed six exact case-sensitive fields in order, optional one leading BOM.",
+      "Byte limit inclusive 1 MiB counts BOM/header/newlines; record cap inclusive 5000 data records, header excluded, optional terminal LF/CRLF no blank record. Mixed LF/CRLF accepted, each delimiter valid. Empty input HEADER_ERROR; blank physical record CSV_ERROR. Precedence: argument validation → input read/byte limit (stream error INPUT_ERROR; >1MiB LIMIT_ERROR) → strict UTF8/CSV syntax (CSV_ERROR) → header (HEADER_ERROR) → row limit (LIMIT_ERROR) → row validation/report. No raw field exposure.",
+      "Same frozen nonblind public spec, micro & blind suite, Node version, runner conditions, byte limits, timeout. Independent baseline vs team candidate no cross-sharing. Freeze both SHA before oracle reveal. Report each quality dimension objective pass/fail and exact test counts; timing separately (n=3 median and nearest-rank p95=max). Do not infer general speed advantage or precise composite score."
+    ]
+  },
+  "programTree": {
+    "purposeAndScope": "A standalone, read-only validation and lifecycle count report for synthetic maintenance inventory CSV; not connected to MMP or real inventory.",
+    "completeModuleTree": "pilot/inventory-check.cjs: parse/validate/bucket/report/CLI; pilot/inventory-check.test.cjs: public synthetic tests; independent holdout frozen separately; pilot/README.md: contract and invocation.",
+    "userJourneysAndScreens": "User pipes synthetic CSV, supplies explicit as-of date, reads deterministic JSON counts and row issue codes. No UI. Exit distinguishes valid, row errors, and file errors.",
+    "featureBehaviors": "Validate CSV syntax/schema, duplicate IDs, field constraints/status/dates; quarantine invalid rows; compute expiry and status counts with explicit date boundaries. Fixed output order and exit codes.",
+    "dataModelAndLifecycle": "Fixed six-column rows; transient parse only, no persistence. Reports expose aggregates and row numbers, not IDs or names. Invalid rows removed from aggregates.",
+    "servicesAndInterfaces": "Node LTS built-ins only; stdin/stdout/stderr and fixed --as-of argument. No other service, external connector, shell or filesystem writes.",
+    "platformAndPermissions": "Run in isolated GitHub standard runner with read-only contents, no network calls from candidate, no secrets or environment data access, no package install.",
+    "securityPrivacyAbuse": "Synthetic data only; input caps and strict UTF-8; no raw values echoed, no spreadsheet output, path access, shell usage, external actions. JSON schema allowlist.",
+    "usabilityAccessibility": "Plain deterministic JSON, documented codes, consistent CLI feedback and explicit no-report fatal errors; Unicode text accepted without echo. No UI.",
+    "competitorsAndAlternatives": "Compare conceptual options: manual spreadsheet formulas (hidden inconsistent rows), generic CSV tooling (requires domain policy), standalone Node validator (selected). No competitor research claim; no external access needed.",
+    "qualityAcceptance": "Measure exact expected outputs, faults, coverage and holdout separately; fail for any incorrect aggregate, accepted malformed input, private raw echo, nondeterminism or network/write attempt. Performance measured separately.",
+    "deploymentAndRollback": "Only isolated candidate after reviewed revision and root-approved CI. Keep source commit pin and output log; no release/publish/merge or modifications outside proposed pilot paths.",
+    "risksUnknownsAndDecisions": "ASCII ID and enumerated statuses intentional; CSV multiline excluded; no live model or autonomous performance claim; test runtime and GitHub availability unverified.",
+    "exclusionsAndLocks": "No production code, approved games, old account, user records, paid services, remote model, credentials, live agent authorization, deployment or commercial feature."
+  },
+  "rubric": [
+    {
+      "name": "Functional correctness",
+      "weight": 50,
+      "measures": "Exact primary holdout: 50 rows, 8 invalid rows, 8 issue codes; 42 valid. Score primary holdout as one report plus assertions for each count and row issue (do not claim these are separate test inputs). Additional independently reviewed micro fixtures should exercise edge cases."
+    },
+    {
+      "name": "Robustness/data isolation",
+      "weight": 20,
+      "measures": "Malformed CSV/UTF-8, file cap, record cap, unknown argument, invalid dates, duplicate combos, secret sentinel in invalid fields never echoed; no network/filesystem/shell. Any privacy/scope defect fails gate."
+    },
+    {
+      "name": "Reproducibility",
+      "weight": 15,
+      "measures": "Same exact fixture repeated three times byte-identical; pinned source SHA and Node version, holdout hash manifest before freeze, logs distinguish executed vs skipped."
+    },
+    {
+      "name": "Performance",
+      "weight": 10,
+      "measures": "5,000-row generated fixture under 1 MiB; report median/p95 elapsed from three independent invocations in same runner, peak RSS if available. Target median <=1 s, each <=3 s as pilot target not universal guarantee; timeout 10 s."
+    },
+    {
+      "name": "Documentation/traceability",
+      "weight": 5,
+      "measures": "One command, schema/code glossary, explicit limitations, role decisions and dissent notes, code SHA; no unsupported claims."
+    }
+  ],
+  "gates": [
+    "Owner approval: exact bounded utility scope/contract and plan reviewed first; no implementation until user approves frozen scope. No external usage/user data or product edits. Gate review evidence must be recorded; no automatic override.",
+    "Freeze candidate SHA/hashes BEFORE QA releases hidden fixtures; QA fixture manifest hash and expected outcomes in private handoff, no source edits until first blind run recorded.",
+    "No public user data, model invocation, network/shell, external actions, secrets or repo mutation from utility. Any violation fails benchmark regardless of score.",
+    "Run on primary GitHub only, one bounded CI after independent review; don't auto retry. Record actual exits, timing, test counts and skips. No commercial deployment/merge by this plan."
+  ],
+  "roles": [
+    [
+      "researcher",
+      "Document conceptual alternatives and scope assumptions, source-pinned existing design. No fake external citations; if authoritative competitor research is required, report unavailable and BLOCK rather than invent."
+    ],
+    [
+      "architect",
+      "Deliver the complete 14-field tree above with input/output contract and testability."
+    ],
+    [
+      "developer",
+      "Propose one minimal standard-library candidate, visible fixtures, review code for bounded parse and deterministic output."
+    ],
+    [
+      "designer",
+      "Review CLI usability, Unicode and clear error semantics; compare expected outputs without inventing UI."
+    ],
+    [
+      "qa",
+      "Independently author private blind fixtures and expected report/exit, hash before candidate freeze; execute only through authorized GitHub CI and report mismatch groups."
+    ],
+    [
+      "auditor",
+      "Verify read-only/no network/no secrets/no extra permission, no raw field exposure or unsafe fixture; reject scope drift."
+    ],
+    [
+      "documentation",
+      "Record all role outputs, source pin, candidate hash, holdout hash, results, defects, limitations, no invented activity."
+    ],
+    [
+      "brian",
+      "Reconcile objections, record exact final tree and eight roles; no authorization or override of unresolved BLOCK, no model claim."
+    ]
+  ],
+  "reporting": "For each role: role ID, assignment ID, confirmed start/finish only if observed, actual artifact/decision and evidence ID, unresolved blocker, next step. Distinguish manual hosted review vs autonomous runtime; this pilot scores engineering workflow only, not new independently trained intelligence. Baseline vs follow-up compare same frozen requirements/fixture suite; report pass fraction, normalized rubric, number/severity of defects (found before and after blind run), branches/test groups actually covered, wall time and manual interventions; do not aggregate duplicate reruns as new coverage."
+}

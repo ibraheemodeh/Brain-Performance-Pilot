@@ -1,0 +1,955 @@
+{
+  "version": 1,
+  "specSha256": "f8974f07b26770ad7be5d8e5ff60f006341945f581945a18f75ad6ebf75d518a",
+  "sourceReference": "7edde9b6f7cda8772534423a453b7f4e02ca080b",
+  "candidateSourceHashes": {
+    "baseline": "31add69dcaf52dc8497e4785aea2e23fe2b6786a8f42eef56805cb9250927604",
+    "team": "ebc273cab245afc4876d6b8ef8de7cf9a6506d334f8863554afde520f9c4d0c8"
+  },
+  "primaryFixture": {
+    "rows": 50,
+    "invalidRows": 8,
+    "issueCodes": 8
+  },
+  "cases": [
+    {
+      "id": "primary-50",
+      "input": "asset_id,name,site,status,warranty_end,support_end\r\nSYN-001,Synthetic Asset 1,SITE-A,IN_SERVICE,2029-12-31,2030-01-31\r\nSYN-002,مضخة اصطناعية,SITE-B,OUT_OF_SERVICE,2030-01-01,2030-02-01\r\nSYN-003,Synthetic Asset 3,SITE-C,RETIRED,2030-01-31,\r\nSYN-004,Synthetic Asset 4,SITE-A,IN_SERVICE,2030-02-01,2029-12-31\r\nSYN-005,Synthetic Asset 5,SITE-B,OUT_OF_SERVICE,,2030-01-01\r\nSYN-006,\"Synthetic Pump, spare\",SITE-C,RETIRED,2029-12-31,2030-01-31\r\nSYN-007,\"Synthetic \"\"Sensor\"\"\",SITE-A,IN_SERVICE,2030-01-01,2030-02-01\r\nSYN-008,Synthetic Asset 8,SITE-B,OUT_OF_SERVICE,2030-01-31,\r\nsyn-009,Synthetic Asset 9,SITE-C,RETIRED,2030-02-01,2029-12-31\r\nSYN-010,Synthetic Asset 10,SITE-A,IN_SERVICE,,2030-01-01\r\nSYN-011,Synthetic Asset 11,SITE-B,OUT_OF_SERVICE,2029-12-31,2030-01-31\r\nSYN-012,Synthetic Asset 12,SITE-C,RETIRED,2030-01-01,2030-02-01\r\nSYN-013,Synthetic Asset 13,SITE-A,IN_SERVICE,2030-01-31,\r\nSYN-014,Synthetic Asset 14,SITE-B,OUT_OF_SERVICE,2030-02-01,2029-12-31\r\nSYN-015,,SITE-C,RETIRED,,2030-01-01\r\nSYN-016,Synthetic Asset 16,SITE-A,IN_SERVICE,2029-12-31,2030-01-31\r\nSYN-017,Synthetic Asset 17,SITE-B,OUT_OF_SERVICE,2030-01-01,2030-02-01\r\nSYN-018,Synthetic Asset 18,SITE-C,RETIRED,2030-01-31,\r\nSYN-019,Synthetic Asset 19,SITE-A,IN_SERVICE,2030-02-01,2029-12-31\r\nSYN-020,Synthetic Asset 20,SITE-B,OUT_OF_SERVICE,,2030-01-01\r\nSYN-021,Synthetic Asset 21,,RETIRED,2029-12-31,2030-01-31\r\nSYN-022,Synthetic Asset 22,SITE-A,IN_SERVICE,2030-01-01,2030-02-01\r\nSYN-023,Synthetic Asset 23,SITE-B,OUT_OF_SERVICE,2030-01-31,\r\nSYN-024,Synthetic Asset 24,SITE-C,RETIRED,2030-02-01,2029-12-31\r\nSYN-025,Synthetic Asset 25,SITE-A,IN_SERVICE,,2030-01-01\r\nSYN-026,Synthetic Asset 26,SITE-B,OUT_OF_SERVICE,2029-12-31,2030-01-31\r\nSYN-027,Synthetic Asset 27,SITE-C,RETIRED,2030-01-01,2030-02-01\r\nSYN-028,Synthetic Asset 28,SITE-A,UNKNOWN,2030-01-31,\r\nSYN-029,Synthetic Asset 29,SITE-B,OUT_OF_SERVICE,2030-02-01,2029-12-31\r\nSYN-030,Synthetic Asset 30,SITE-C,RETIRED,,2030-01-01\r\nSYN-031,Synthetic Asset 31,SITE-A,IN_SERVICE,2029-12-31,2030-01-31\r\nSYN-032,Synthetic Asset 32,SITE-B,OUT_OF_SERVICE,2030-01-01,2030-02-01\r\nSYN-033,Synthetic Asset 33,SITE-C,RETIRED,2030-01-31,\r\nSYN-034,Synthetic Asset 34,SITE-A,IN_SERVICE,2030-02-30,2029-12-31\r\nSYN-035,Synthetic Asset 35,SITE-B,OUT_OF_SERVICE,,2030-01-01\r\nSYN-036,Synthetic Asset 36,SITE-C,RETIRED,2029-12-31,2030-01-31\r\nSYN-037,Synthetic Asset 37,SITE-A,IN_SERVICE,2030-01-01,2030-02-01\r\nSYN-038,Synthetic Asset 38,SITE-B,OUT_OF_SERVICE,2030-01-31,\r\nSYN-039,Synthetic Asset 39,SITE-C,RETIRED,2030-02-01,2029-12-31\r\nSYN-040,Synthetic Asset 40,SITE-A,IN_SERVICE,,2030-01-01\r\nSYN-041,Synthetic Asset 41,SITE-B,OUT_OF_SERVICE,2029-12-31,2030-01-31\r\nSYN-042,Synthetic Asset 42,SITE-C,RETIRED,2030-01-01,2030-02-01\r\nSYN-043,Synthetic Asset 43,SITE-A,IN_SERVICE,2030-01-31,2030-02-29\r\nSYN-044,Synthetic Asset 44,SITE-B,OUT_OF_SERVICE,2030-02-01,2029-12-31\r\nSYN-045,Synthetic Asset 45,SITE-C,RETIRED,,2030-01-01\r\nSYN-046,Synthetic Asset 46,SITE-A,IN_SERVICE,2029-12-31,2030-01-31\r\nSYN-047,Synthetic Asset 47,SITE-B,OUT_OF_SERVICE,2030-01-01,2030-02-01\r\nSYN-048,Synthetic Asset 48,SITE-C,RETIRED,2030-01-31,\r\nSYN-004,Synthetic Asset 49,SITE-A,IN_SERVICE,2030-02-01,2029-12-31\r\nSYN-050,Synthetic Asset 50,SITE-B,OUT_OF_SERVICE,,2030-01-01\r\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 50,
+        "validRows": 42,
+        "invalidRows": 8,
+        "statusCounts": {
+          "IN_SERVICE": 12,
+          "OUT_OF_SERVICE": 17,
+          "RETIRED": 13
+        },
+        "warranty": {
+          "expired": 9,
+          "due30": 18,
+          "current": 6,
+          "unknown": 9
+        },
+        "support": {
+          "expired": 6,
+          "due30": 18,
+          "current": 10,
+          "unknown": 8
+        },
+        "issues": [
+          {
+            "row": 4,
+            "code": "DUPLICATE_ID"
+          },
+          {
+            "row": 9,
+            "code": "INVALID_ID"
+          },
+          {
+            "row": 15,
+            "code": "INVALID_NAME"
+          },
+          {
+            "row": 21,
+            "code": "INVALID_SITE"
+          },
+          {
+            "row": 28,
+            "code": "INVALID_STATUS"
+          },
+          {
+            "row": 34,
+            "code": "INVALID_WARRANTY_DATE"
+          },
+          {
+            "row": 43,
+            "code": "INVALID_SUPPORT_DATE"
+          },
+          {
+            "row": 49,
+            "code": "DUPLICATE_ID"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "header-only",
+      "input": "asset_id,name,site,status,warranty_end,support_end",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 0,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 0,
+        "validRows": 0,
+        "invalidRows": 0,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": []
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "bom-crlf-quotes-unicode",
+      "input": "﻿asset_id,name,site,status,warranty_end,support_end\r\nA-1,\"Synthetic, motor\",SITE-A,IN_SERVICE,2029-12-31,\r\nA-2,\"Synthetic \"\"sensor\"\"\",SITE-B,OUT_OF_SERVICE,2030-01-31,2030-01-01\r\nA-3,مضخة اصطناعية,SITE-C,RETIRED,2030-02-01,2030-01-31\r\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 0,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 3,
+        "validRows": 3,
+        "invalidRows": 0,
+        "statusCounts": {
+          "IN_SERVICE": 1,
+          "OUT_OF_SERVICE": 1,
+          "RETIRED": 1
+        },
+        "warranty": {
+          "expired": 1,
+          "due30": 1,
+          "current": 1,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 2,
+          "current": 0,
+          "unknown": 1
+        },
+        "issues": []
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "leap-no-final-newline",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,Asset,Site,IN_SERVICE,2032-02-29,2032-03-31",
+      "args": [
+        "--as-of",
+        "2032-02-29"
+      ],
+      "expectedExit": 0,
+      "expectedReport": {
+        "asOf": "2032-02-29",
+        "totalRows": 1,
+        "validRows": 1,
+        "invalidRows": 0,
+        "statusCounts": {
+          "IN_SERVICE": 1,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 1,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 1,
+          "unknown": 0
+        },
+        "issues": []
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "field-count",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nSHORT,Asset,Site,IN_SERVICE,2030-01-01\nA-2,Asset,Site,RETIRED,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 2,
+        "validRows": 1,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 1
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "FIELD_COUNT"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "invalid-all-fields-sorted",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nlower,,,bad,2030-02-30,2030-02-29\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 1,
+        "validRows": 0,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_ID"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_NAME"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_SITE"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_STATUS"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_SUPPORT_DATE"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_WARRANTY_DATE"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "duplicates-and-wrong-width",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nD-1,Asset,Site,IN_SERVICE,,\nD-1,Asset,Site,bad,,\nX-1,Asset,Site,OUT_OF_SERVICE,,\nX-1,Asset,Site,OUT_OF_SERVICE,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 4,
+        "validRows": 1,
+        "invalidRows": 3,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 1,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "DUPLICATE_ID"
+          },
+          {
+            "row": 2,
+            "code": "DUPLICATE_ID"
+          },
+          {
+            "row": 2,
+            "code": "INVALID_STATUS"
+          },
+          {
+            "row": 4,
+            "code": "FIELD_COUNT"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "field-length-unicode",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀,Site,IN_SERVICE,,\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,ببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 2,
+        "validRows": 1,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 1,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "issues": [
+          {
+            "row": 2,
+            "code": "INVALID_ID"
+          },
+          {
+            "row": 2,
+            "code": "INVALID_NAME"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "control-fields",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,Asset\tTab,Site,IN_SERVICE,,\nA-2,Asset,SiteDEL,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 2,
+        "validRows": 0,
+        "invalidRows": 2,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_NAME"
+          },
+          {
+            "row": 2,
+            "code": "INVALID_SITE"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "early-gregorian",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nG-1,Asset,Site,IN_SERVICE,0001-01-01,0001-01-31\nG-2,Asset,Site,IN_SERVICE,0001-02-01,0000-12-31\n",
+      "args": [
+        "--as-of",
+        "0001-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "0001-01-01",
+        "totalRows": 2,
+        "validRows": 1,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 1,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 1,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 1,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 2,
+            "code": "INVALID_SUPPORT_DATE"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "missing-argument",
+      "input": "asset_id,name,site,status,warranty_end,support_end",
+      "args": [],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "ARGUMENT_ERROR"
+    },
+    {
+      "id": "invalid-as-of",
+      "input": "asset_id,name,site,status,warranty_end,support_end",
+      "args": [
+        "--as-of",
+        "2030-02-29"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "ARGUMENT_ERROR"
+    },
+    {
+      "id": "malformed-as-of",
+      "input": "asset_id,name,site,status,warranty_end,support_end",
+      "args": [
+        "--as-of",
+        "2030-1-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "ARGUMENT_ERROR"
+    },
+    {
+      "id": "extra-argument",
+      "input": "asset_id,name,site,status,warranty_end,support_end",
+      "args": [
+        "--as-of",
+        "2030-01-01",
+        "extra"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "ARGUMENT_ERROR"
+    },
+    {
+      "id": "wrong-header",
+      "input": "asset_id,name,site,status,warranty_end\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "HEADER_ERROR"
+    },
+    {
+      "id": "reordered-header",
+      "input": "name,asset_id,site,status,warranty_end,support_end\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "HEADER_ERROR"
+    },
+    {
+      "id": "unmatched-quote",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,\"Unclosed,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "unquoted-quote",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,Asset\"Oops,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "after-close-quote",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,\"Asset\"x,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "multiline-field",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,\"Asset\nLine\",Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "blank-record",
+      "input": "asset_id,name,site,status,warranty_end,support_end\n\nA-1,Asset,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "lone-cr",
+      "input": "asset_id,name,site,status,warranty_end,support_end\rA-1,Asset,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "nul",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nA-1,Ass\u0000et,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "utf8-invalid",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR",
+      "inputKind": "invalidUtf8"
+    },
+    {
+      "id": "byte-limit",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "LIMIT_ERROR",
+      "inputKind": "byteLimit"
+    },
+    {
+      "id": "record-limit",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "LIMIT_ERROR",
+      "inputKind": "recordLimit"
+    },
+    {
+      "id": "no-raw-echo",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nprivate-sentinel,PRIVATE_SENTINEL_NAME,PRIVATE_SENTINEL_SITE,PRIVATE_SENTINEL_STATUS,PRIVATE_SENTINEL_WARRANTY,PRIVATE_SENTINEL_SUPPORT\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 1,
+        "validRows": 0,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_ID"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_STATUS"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_SUPPORT_DATE"
+          },
+          {
+            "row": 1,
+            "code": "INVALID_WARRANTY_DATE"
+          }
+        ]
+      },
+      "expectedStderr": "",
+      "forbidden": [
+        "PRIVATE_SENTINEL",
+        "private-sentinel"
+      ]
+    },
+    {
+      "id": "parsed-header-mixed-eols",
+      "input": "\"asset_id\",\"name\",\"site\",\"status\",\"warranty_end\",\"support_end\"\r\nH-1,Asset,Site,RETIRED,,\nH-2,Asset,Site,RETIRED,,\r\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 0,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 2,
+        "validRows": 2,
+        "invalidRows": 0,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 2
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 2
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 2
+        },
+        "issues": []
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "raw-control-and-length",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nU-1,Asset,Site,IN_SERVICE,,\nU-2, AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Site,IN_SERVICE,,\nU-3,ع‍ربي,Site,IN_SERVICE,,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 3,
+        "validRows": 1,
+        "invalidRows": 2,
+        "statusCounts": {
+          "IN_SERVICE": 1,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 1
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_NAME"
+          },
+          {
+            "row": 2,
+            "code": "INVALID_NAME"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "nonempty-whitespace-date",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nS-1,Asset,Site,RETIRED, ,\n",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 1,
+        "validRows": 0,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_WARRANTY_DATE"
+          }
+        ]
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "late-calendar-boundary",
+      "input": "asset_id,name,site,status,warranty_end,support_end\nN-1,Asset,Site,RETIRED,9999-12-31,9999-12-30\n",
+      "args": [
+        "--as-of",
+        "9999-12-30"
+      ],
+      "expectedExit": 0,
+      "expectedReport": {
+        "asOf": "9999-12-30",
+        "totalRows": 1,
+        "validRows": 1,
+        "invalidRows": 0,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 1
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 1,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 1,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": []
+      },
+      "expectedStderr": ""
+    },
+    {
+      "id": "empty-input",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "HEADER_ERROR"
+    },
+    {
+      "id": "byte-limit-before-csv",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "LIMIT_ERROR",
+      "inputKind": "oversizedMalformed"
+    },
+    {
+      "id": "csv-before-header",
+      "input": "incorrect header\nA-1,\"Unclosed",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR"
+    },
+    {
+      "id": "header-before-row-limit",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "HEADER_ERROR",
+      "inputKind": "wrongHeaderTooManyRows"
+    },
+    {
+      "id": "csv-before-row-limit",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 2,
+      "expectedReport": null,
+      "expectedStderr": "CSV_ERROR",
+      "inputKind": "tooManyRowsMalformedTail"
+    },
+    {
+      "id": "exact-byte-limit",
+      "input": "",
+      "args": [
+        "--as-of",
+        "2030-01-01"
+      ],
+      "expectedExit": 1,
+      "expectedReport": {
+        "asOf": "2030-01-01",
+        "totalRows": 1,
+        "validRows": 0,
+        "invalidRows": 1,
+        "statusCounts": {
+          "IN_SERVICE": 0,
+          "OUT_OF_SERVICE": 0,
+          "RETIRED": 0
+        },
+        "warranty": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "support": {
+          "expired": 0,
+          "due30": 0,
+          "current": 0,
+          "unknown": 0
+        },
+        "issues": [
+          {
+            "row": 1,
+            "code": "INVALID_NAME"
+          }
+        ]
+      },
+      "expectedStderr": "",
+      "inputKind": "exactByteLimit"
+    }
+  ],
+  "determinism": {
+    "caseId": "primary-50",
+    "runs": 3
+  },
+  "performance": {
+    "rows": 5000,
+    "runs": 3,
+    "asOf": "2030-01-01",
+    "targetMedianMs": 1000,
+    "targetMaxMs": 3000
+  },
+  "limits": {
+    "timeoutMs": 10000,
+    "maxOutputBytes": 1048576
+  },
+  "note": "PRIVATE independent common test manifest. All rows and sentinel strings synthetic. Candidate-specific source hashes already frozen; no source edits before blind results. Same 37 cases executed once per candidate; determinism and performance measured separately. No weighted composite or general speed claim. Do not disclose raw fixture or expected reports in public logs."
+}

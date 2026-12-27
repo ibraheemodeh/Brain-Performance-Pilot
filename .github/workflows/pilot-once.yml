@@ -1,0 +1,38 @@
+name: Brain synthetic performance pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pilot-once.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: >-
+      github.repository == 'ibraheemodeh/Brain-Performance-Pilot' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == '71e3461b04d1c94349261d681d0ebbc0583da320' &&
+      github.event.head_commit.message == 'Freeze and compare synthetic inventory candidates [pilot-v1]' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify frozen source and synthetic fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA 71e3461b04d1c94349261d681d0ebbc0583da320"
+          printf '%s  %s\n' '31add69dcaf52dc8497e4785aea2e23fe2b6786a8f42eef56805cb9250927604' baseline/inventory-check.cjs 'ebc273cab245afc4876d6b8ef8de7cf9a6506d334f8863554afde520f9c4d0c8' team/inventory-check.cjs '90e44d835a57f24ebdca22cb0e6d09e91b8b46abff25780bdaa2f6d52c488e10' common/harness.cjs '65af2cdcb1d923cf56d11a32d378989aaa356dda5493a5cc13a8351ce18b800c' common/manifest.json 'f8974f07b26770ad7be5d8e5ff60f006341945f581945a18f75ad6ebf75d518a' SPEC.json | sha256sum -c -
+          node --version
+          node -e "if(Number(process.versions.node.split('.')[0])<20)process.exit(1)"
+      - name: Run identical independent synthetic test suite
+        shell: bash
+        run: |
+          set -uo pipefail
+          node common/harness.cjs baseline/inventory-check.cjs team/inventory-check.cjs common/manifest.json '65af2cdcb1d923cf56d11a32d378989aaa356dda5493a5cc13a8351ce18b800c'
+          status=$?
+          echo "BRAIN_PILOT_COMMON_EXIT=$status"
+          exit "$status"
